@@ -19,6 +19,16 @@ class TestFertilization(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_fertilizer_dose(120.0, 30.0, 0.0)
 
+    def test_excess_soil_nutrients_returns_zero(self):
+        # Demanda 100 kg/ha, suelo aporta 120 kg/ha -> exceso, debe retornar 0.0
+        dose = calculate_fertilizer_dose(
+            crop_demand_kg_ha=100.0,
+            soil_available_kg_ha=120.0,
+            fertilizer_concentration_pct=46.0,
+            efficiency=0.85,
+        )
+        self.assertEqual(dose, 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
