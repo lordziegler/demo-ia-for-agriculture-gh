@@ -8,7 +8,7 @@ permissions:
       issues: read
 
 engine:
-  id: gemini:
+  id: gemini
   model: gemini-3.1-pro-preview
 
 timeout-minutes: 20
