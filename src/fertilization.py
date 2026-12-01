@@ -17,9 +17,9 @@ def calculate_fertilizer_dose(
     if efficiency <= 0 or efficiency > 1:
         raise ValueError("La eficiencia de aplicación debe estar entre 0 y 1")
 
-    # BUG INTENCIONAL: Cuando el análisis de suelo muestra un nivel residual
-    # mayor a la demanda del cultivo (soil_available_kg_ha > crop_demand_kg_ha),
-    # el cálculo arroja una dosis negativa de fertilizante en lugar de 0.0 kg/ha.
+    if soil_available_kg_ha >= crop_demand_kg_ha:
+        return 0.0
+
     net_nutrient_needed = crop_demand_kg_ha - soil_available_kg_ha
     effective_concentration = (fertilizer_concentration_pct / 100) * efficiency
     commercial_dose_kg_ha = net_nutrient_needed / effective_concentration
