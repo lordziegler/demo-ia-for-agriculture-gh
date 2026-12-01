@@ -9,7 +9,7 @@ permissions:
 
 engine:
   id: gemini
-  model: gemini-3.1-pro-preview
+  model: gemini-3.5-flash-lite
 
 timeout-minutes: 20
 max-turns: 15
