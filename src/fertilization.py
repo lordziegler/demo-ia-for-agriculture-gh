@@ -7,6 +7,7 @@ def calculate_fertilizer_dose(
     """
     Calcula la dosis comercial de fertilizante (kg/ha) necesaria para cubrir
     el déficit nutricional de un cultivo según el análisis de suelo.
+    Retorna 0.0 si el suelo cubre o supera la demanda.
     """
     if crop_demand_kg_ha < 0 or soil_available_kg_ha < 0:
         raise ValueError("Los valores de nutrientes no pueden ser negativos")
