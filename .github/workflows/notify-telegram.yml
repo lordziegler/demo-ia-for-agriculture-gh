@@ -1,0 +1,40 @@
+name: Notify Telegram
+
+on:
+  workflow_run:
+    workflows: ["AgroBot - Triaje y Corección de Código"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send workflow result to Telegram
+        env:
+          TELEGRAM_TO: ${{ secrets.TELEGRAM_TO }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$TELEGRAM_TO" || -z "$TELEGRAM_TOKEN" ]]; then
+            echo "Configure TELEGRAM_TO and TELEGRAM_TOKEN as repository Actions secrets." >&2
+            exit 1
+          fi
+
+          date_utc="$(date -u +%Y-%m-%d)"
+          message="$(printf 'AgroBot workflow result\nDate (UTC): %s\nStatus: %s\nRun: %s' \
+            "$date_utc" "$RUN_CONCLUSION" "$RUN_URL")"
+
+          jq -n \
+            --arg chat_id "$TELEGRAM_TO" \
+            --arg text "$message" \
+            '{chat_id: $chat_id, text: $text}' |
+            curl --fail-with-body --silent --show-error \
+              --request POST \
+              --header 'Content-Type: application/json' \
+              --data-binary @- \
+              "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage"
