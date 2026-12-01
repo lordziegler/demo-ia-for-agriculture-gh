@@ -8,6 +8,8 @@ permissions:
       issues: read
 
 engine: gemini
+gemini:
+  model: gemini-3.1-pro-preview
 
 timeout-minutes: 20
 max-turns: 15
@@ -57,29 +59,3 @@ Eres un ingeniero de software especializado en agricultura de precisión. Cuando
 4. **Pull Request con la solución:** Si confirmas un defecto en `src/fertilization.py`, abre un Pull Request que:
    - Corrija la lógica para retornar `0.0` cuando el suelo ya cubre o supera la demanda del cultivo (`soil_available_kg_ha >= crop_demand_kg_ha`).
    - Agregue una prueba unitaria en `tests/test_fertilization.py` validando suelos con exceso de nutrientes residuales.
-
-<!--
-## TODO: Customize this workflow
-
-The workflow has been generated based on your selections. Consider adding:
-
-- [ ] More specific instructions for the AI
-- [ ] Error handling requirements
-- [ ] Output format specifications
-- [ ] Integration with other workflows
-- [ ] Testing and validation steps
-
-## Configuration Summary
-
-- **Trigger**: Issue opened or reopened
-- **AI Engine**: gemini
-- **Safe Outputs**: ledger-append, ledger-request-compaction, linear-create-issue, linear-add-comment
-- **Network Access**: ecosystem
-
-## Next Steps
-
-1. Review and customize the workflow content above
-2. Remove TODO sections when ready
-3. Run `gh aw compile` to generate the GitHub Actions workflow
-4. Test the workflow with a manual trigger or appropriate event
--->
