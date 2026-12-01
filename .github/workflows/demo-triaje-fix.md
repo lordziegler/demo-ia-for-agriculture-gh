@@ -7,9 +7,7 @@ permissions:
       contents: read
       issues: read
 
-engine:
-  id: gemini
-  model: gemini-2.5-flash
+engine: gemini
 
 timeout-minutes: 20
 max-turns: 15
