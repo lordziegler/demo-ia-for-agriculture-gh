@@ -12,7 +12,7 @@ engine:
   model: gemini-3.5-flash-lite
 
 timeout-minutes: 20
-max-turns: 15
+max-turns: 50
 max-ai-credits: 500
 
 network:
